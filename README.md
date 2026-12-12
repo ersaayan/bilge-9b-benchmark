@@ -1,5 +1,7 @@
 # Bilge-9B-base: bağımsız hız ve doğruluk değerlendirmesi
 
+![Bilge-9B-base sonuç özeti: doğruluk, hız ve repetition_penalty tuzağı](assets/bilge-9b-sonuclar.png)
+
 TÜBİTAK BİLGEM'in Türkçe odaklı temel modeli [**Bilge-9B-base**](https://huggingface.co/BILGEM-AI/Bilge-9B-base) için bağımsız bir değerlendirme. Modeli saf **BF16** hâliyle ve GGUF nicemlemeleriyle (Q8_0 → Q4_K_M) tek bir **NVIDIA L4** üzerinde ölçtük. Model kartındaki dört Türkçe benchmark'ı (ARC Challenge TR, GSM8K TR, HellaSwag TR, PIQA TR) yeniden ürettik.
 
 Repoda her şey tekrarlanabilir hâlde: Colab notebook'ları, sürüme sabitlenmiş lm-eval görevleri, llama.cpp yaması, ham sonuçlar ve bir [SWOT analizi](docs/swot.md).
@@ -113,6 +115,7 @@ Başkalarının da karşılaşacağı tuzaklar [docs/ogrenimler.md](docs/ogrenim
 ## Repo yapısı
 
 ```
+├── assets/                  # sonuç görseli (PNG) ve kaynağı (kart.html)
 ├── docs/
 │   ├── sonuclar.md          # bütün tablolar
 │   ├── swot.md              # SWOT analizi
