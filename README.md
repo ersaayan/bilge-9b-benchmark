@@ -1,0 +1,141 @@
+# Bilge-9B-base: bağımsız hız ve doğruluk değerlendirmesi
+
+TÜBİTAK BİLGEM'in Türkçe odaklı temel modeli [**Bilge-9B-base**](https://huggingface.co/BILGEM-AI/Bilge-9B-base) için bağımsız bir değerlendirme. Modeli saf **BF16** hâliyle ve GGUF nicemlemeleriyle (Q8_0 → Q4_K_M) tek bir **NVIDIA L4** üzerinde ölçtük. Model kartındaki dört Türkçe benchmark'ı (ARC Challenge TR, GSM8K TR, HellaSwag TR, PIQA TR) yeniden ürettik.
+
+Repoda her şey tekrarlanabilir hâlde: Colab notebook'ları, sürüme sabitlenmiş lm-eval görevleri, llama.cpp yaması, ham sonuçlar ve bir [SWOT analizi](docs/swot.md).
+
+> Bu çalışma bağımsızdır; TÜBİTAK BİLGEM ile bir bağı yoktur. Model ve veri setleri kendi lisanslarına tabidir.
+
+## Kısaca
+
+| | Sonuç |
+|---|---|
+| **Model kartı doğrulanıyor mu?** | GSM8K, HellaSwag ve PIQA'da **evet**: farklar 1–1,5 puan, hata payı içinde |
+| **ARC Challenge TR** | Skor formata çok bağlı: şık metniyle **44,6**, harfli şıklarla **73,7**, kartta 54,35 (yöntem yazılmamış) |
+| **Güçlü yanı** | Türkçe sağduyu: HellaSwag ve PIQA'da karttaki bütün 8–9B rakiplerin önünde |
+| **Zayıf yanı** | Matematik orta seviyede (%52,6); base model olduğu için talimat takip etmiyor |
+| **Hız (L4, tek kullanıcı)** | BF16 15 tok/sn · **Q8_0 27 tok/sn** · Q4_K_M 45 tok/sn |
+| **Hız (L4, 32 eşzamanlı)** | BF16 371 · **Q8_0 607** · Q4_K_M 826 tok/sn toplam |
+| **Kritik tuzak** | `generation_config` içindeki `repetition_penalty=1.1` GSM8K'yı **0'a** düşürüyor; 1.0 ile 52,6 |
+| **llama.cpp** | Kutudan çıktığı gibi desteklenmiyor; [yama](patches/) ile GGUF dönüşümü ve tokenizer birebir çalışıyor |
+
+## Doğruluk
+
+| Benchmark | Model kartı | Bu çalışma | Ayar |
+|---|---:|---:|---|
+| ARC Challenge TR | 54,35 | 44,62 / **73,72** | 0-shot · şık metni (acc_norm) / harfli (acc) |
+| GSM8K TR | 51,48 | **52,62** | 5-shot · greedy · flex exact match |
+| HellaSwag TR | 58,40 | **59,33** | 0-shot · acc (acc_norm 66,67) |
+| PIQA TR | 72,91 | **72,03** | 0-shot · acc_norm |
+
+BF16, `lm-evaluation-harness` 0.4.13, BİLGEM'in kendi Türkçe veri setleri. Ayrıntılar [docs/sonuclar.md](docs/sonuclar.md) ve [docs/yontem.md](docs/yontem.md) dosyalarında.
+
+<details>
+<summary>Model kartındaki rakiplerle karşılaştırma (kartın rakamları)</summary>
+
+| Model | Ort. | ARC TR | GSM8K TR | HellaSwag TR | PIQA TR |
+|---|---:|---:|---:|---:|---:|
+| **Bilge-9B-Base** | **59,29** | 54,35 | 51,48 | **58,40** | **72,91** |
+| gemma-2-9b | 58,91 | **57,00** | 51,02 | 58,04 | 69,59 |
+| Qwen3-8B-Base | 58,45 | 52,90 | **66,34** | 50,51 | 64,04 |
+| glm-4-9b-hf | 56,63 | 49,57 | 56,56 | 54,27 | 66,10 |
+
+</details>
+
+## Hız (NVIDIA L4, 24 GB)
+
+| Sürüm | Boyut | pp512 | tg128 | tg128 @16K bağlam | 32 eşzamanlı (toplam) |
+|---|---:|---:|---:|---:|---:|
+| BF16 | 18,07 GB | 2.459 | 15,2 | 13,2 | 371 |
+| Q8_0 | 9,60 GB | 2.669 | 27,2 | 21,4 | 607 |
+| Q6_K | 7,42 GB | 2.214 | 34,3 | 25,6 | — |
+| Q5_K_M | 6,44 GB | 2.452 | 39,1 | 28,2 | — |
+| Q4_K_M | 5,53 GB | 2.554 | 44,6 | 31,0 | 826 |
+
+Değerler tok/sn; llama.cpp, flash attention açık. transformers ile saf BF16'da TTFT 512 token'da **191 ms**, 8K token'da 3,3 sn; 64 eşzamanlı istekte toplam 588 tok/sn. Bütün tablolar [docs/sonuclar.md](docs/sonuclar.md) dosyasında.
+
+**Pratik anlamı:** Tek bir L4, Q4_K_M ile 32 kullanıcıya aynı anda kişi başı yaklaşık 26 tok/sn veriyor; bu rahat bir sohbet hızı.
+
+## Nerede kullanılır?
+
+| Kullanım | Uygun mu? | Neden |
+|---|:---:|---|
+| Türkçe alan modeli için ince ayar tabanı (destek, e-ticaret, kamu) | ✅ | Türkçe temeli güçlü, küçük, ince ayarı ucuz |
+| Sınıflandırma, niyet ve duygu analizi (few-shot ya da şık puanlama) | ✅ | Şıklı ve sağduyu görevlerinde güçlü |
+| Türkçe metin tamamlama ve üretim (few-shot) | ✅ | Akıcı Türkçe |
+| Kurum içi kurulum (KVKK, veri dışarı çıkmamalı) | ✅ | Tek GPU ya da Mac yeter |
+| Hazır sohbet asistanı | ❌ | Base model; önce SFT gerekir |
+| Matematik ve çok adımlı akıl yürütme | ⚠️ | %52,6 |
+| Ajan, kod, araç kullanımı | ❌ | Bu amaçla eğitilmemiş |
+| Kaynaksız bilgi soruları | ⚠️ | Halüsinasyon riski; RAG ile kullanın |
+
+Güçlü ve zayıf yönler, fırsatlar ve tehditler için: **[docs/swot.md](docs/swot.md)**
+
+## Tekrar üretmek
+
+| Notebook | Ne yapar | Süre (L4) |
+|---|---|---:|
+| [`01_hiz_benchmark.ipynb`](notebooks/01_hiz_benchmark.ipynb) [![Colab'de aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ersaayan/bilge-9b-benchmark/blob/main/notebooks/01_hiz_benchmark.ipynb) | transformers BF16; llama.cpp'yi yamayla derleme; GGUF BF16 → Q8_0/Q6_K/Q5_K_M/Q4_K_M; tokenizer doğrulaması; llama-bench ve llama-batched-bench | ~1 sa |
+| [`02_dogruluk_benchmark.ipynb`](notebooks/02_dogruluk_benchmark.ipynb) [![Colab'de aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ersaayan/bilge-9b-benchmark/blob/main/notebooks/02_dogruluk_benchmark.ipynb) | ARC (iki format), HellaSwag, PIQA, GSM8K, lm-eval ile; model kartıyla karşılaştırma tablosu | ~1 sa |
+
+**Gerekenler:**
+- En az 24 GB GPU (L4 ya da A100).
+- Hugging Face'te modelin lisansını kabul etmiş olmak.
+- Colab Secrets'ta `HF_TOKEN`.
+
+Kendi makinende:
+
+```bash
+pip install lm-eval==0.4.13
+lm_eval --model hf \
+  --model_args pretrained=BILGEM-AI/Bilge-9B-base,dtype=bfloat16,add_bos_token=True \
+  --include_path lm_eval_tasks \
+  --tasks tr_arc_challenge,tr_arc_challenge_mc,tr_hellaswag,tr_piqa,tr_gsm8k \
+  --batch_size 16 --output_path evals
+```
+
+llama.cpp ile GGUF:
+
+```bash
+git clone https://github.com/ggml-org/llama.cpp && python patches/patch_bilge.py llama.cpp
+cd llama.cpp && python convert_hf_to_gguf.py /yol/Bilge-9B-base --outtype bf16 --outfile bilge-9b-bf16.gguf
+```
+
+## Öğrenimler
+
+Başkalarının da karşılaşacağı tuzaklar [docs/ogrenimler.md](docs/ogrenimler.md) dosyasında:
+1. `repetition_penalty=1.1` greedy üretimde de uygulanıyor; matematik ve few-shot'ı bozuyor.
+2. lm-eval varsayılan olarak BOS eklemiyor; `add_bos_token=True` verilmeli.
+3. llama.cpp pre-tokenizer'ı tanımıyor; regex, llama3'ünkünün İngilizce kısaltmaları çıkarılmış hâli.
+4. ARC skoru formata göre yaklaşık 30 puan oynuyor; yöntem yazılmadan verilen skorlar kıyaslanamaz.
+5. lm-eval'de `--batch_size auto` üretimde çok yavaş; GSM8K için sabit batch kullanın.
+
+## Repo yapısı
+
+```
+├── docs/
+│   ├── sonuclar.md          # bütün tablolar
+│   ├── swot.md              # SWOT analizi
+│   ├── ogrenimler.md        # tuzaklar ve ipuçları
+│   └── yontem.md            # ortam, komutlar, tanımlar, sınırlar
+├── notebooks/
+│   ├── 01_hiz_benchmark.ipynb
+│   └── 02_dogruluk_benchmark.ipynb
+├── lm_eval_tasks/           # 5 görev (veri setleri revizyona sabitli) + utils.py
+├── patches/                 # llama.cpp Bilge pre-tokenizer yaması (.patch + betik)
+└── results/                 # speed_l4.json, accuracy_l4.json
+```
+
+## English summary
+
+An independent speed and accuracy evaluation of TÜBİTAK BİLGEM's Turkish-first base model **Bilge-9B-base** on a single NVIDIA L4.
+
+- **Model card reproduced:** GSM8K TR 52.6 (card 51.5), HellaSwag TR 59.3 (58.4) and PIQA TR 72.0 (72.9) all fall within the margin of error.
+- **ARC Challenge TR depends on the format:** 44.6 with option-text likelihood, 73.7 with lettered options; the card reports 54.35 without stating a method.
+- **Speed on an L4:** single-stream generation is 15 tok/s in BF16, 27 in Q8_0 and 45 in Q4_K_M. With 32 concurrent streams, aggregate throughput reaches 607 tok/s (Q8_0) and 826 tok/s (Q4_K_M).
+- **Pitfall:** the shipped `generation_config.json` sets `repetition_penalty=1.1`, which also applies to greedy decoding and drops GSM8K to 0. Set it to 1.0.
+- **llama.cpp** does not recognise the model's pre-tokenizer. The patch in [`patches/`](patches/) adds it, and token ids then match the HF tokenizer exactly.
+
+## Lisans
+
+Bu repodaki kod ve belgeler [MIT](LICENSE) lisanslıdır. Bilge-9B-base modeli "TÜBİTAK Bilge Community License" altındadır. Veri setleri kendi lisanslarına tabidir: ARC-Challenge-TR CC BY-SA 4.0, GSM8K-TR MIT; diğerleri için Hugging Face sayfalarına bakın.

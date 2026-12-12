@@ -1,0 +1,18 @@
+task: tr_piqa
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    train: hf://datasets/BILGEM-AI/PIQA-TR@2f8e3fe25d25896cc090d14f33f06fb7fbbb08fa/data/train.jsonl
+    validation: hf://datasets/BILGEM-AI/PIQA-TR@2f8e3fe25d25896cc090d14f33f06fb7fbbb08fa/data/validation.jsonl
+training_split: train
+test_split: validation
+output_type: multiple_choice
+doc_to_text: "Soru: {{goal_tr}}\nCevap:"
+doc_to_choice: "{{[sol1_tr, sol2_tr]}}"
+doc_to_target: label
+num_fewshot: 0
+metric_list:
+  - metric: acc
+  - metric: acc_norm
+metadata:
+  version: 1.0

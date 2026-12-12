@@ -1,0 +1,99 @@
+{
+ "_note": "Ham Colab çıktıları runtime ile birlikte silindi; değerler koşu çıktılarından (notebook çıktıları ve lm-eval tabloları) aktarıldı.",
+ "env": {
+  "gpu": "NVIDIA L4 (23.7 GB)",
+  "cpu": 12,
+  "ram_gb": 56.9,
+  "platform": "Google Colab Pro",
+  "date": "2026-12-11",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "llama_cpp_commit": "e43fe3b (+ patches/patch_bilge.py)",
+  "lm_eval": "0.4.13"
+ },
+ "model": "BILGEM-AI/Bilge-9B-base",
+ "precision": "bfloat16",
+ "model_args": "pretrained=BILGEM-AI/Bilge-9B-base,dtype=bfloat16,add_bos_token=True",
+ "batch_size": 16,
+ "datasets": {
+  "ARC-Challenge-TR": "BILGEM-AI/ARC-Challenge-TR@c861177dbfa6cdd98a84e8d3c5d9a4c939e0ed33 (test, 1172)",
+  "GSM8K-TR": "BILGEM-AI/GSM8K-TR@5d316a31833d36bbece7f4c44088230883835838 (test, 1319)",
+  "Hellaswag-TR": "BILGEM-AI/Hellaswag-TR@55e4ac26ba6c7cb40161a26a46b8ea170f79948c (validation, 1554)",
+  "PIQA-TR": "BILGEM-AI/PIQA-TR@2f8e3fe25d25896cc090d14f33f06fb7fbbb08fa (validation, 1838)"
+ },
+ "results": {
+  "tr_arc_challenge": {
+   "n_shot": 0,
+   "acc": 0.4334,
+   "acc_norm": 0.4462,
+   "stderr": 0.0145
+  },
+  "tr_arc_challenge_mc": {
+   "n_shot": 0,
+   "acc": 0.7372,
+   "stderr": 0.0129
+  },
+  "tr_gsm8k": {
+   "n_shot": 5,
+   "exact_match_strict": 0.5254,
+   "exact_match_flex": 0.5262,
+   "stderr": 0.0138,
+   "runtime_min_L4_bs16": 46
+  },
+  "tr_hellaswag": {
+   "n_shot": 0,
+   "acc": 0.5933,
+   "acc_norm": 0.6667,
+   "stderr_acc": 0.0125,
+   "stderr_acc_norm": 0.012
+  },
+  "tr_piqa": {
+   "n_shot": 0,
+   "acc": 0.7165,
+   "acc_norm": 0.7203,
+   "stderr": 0.0105
+  }
+ },
+ "model_card": {
+  "avg": 59.29,
+  "arc_challenge_tr": 54.35,
+  "gsm8k_tr": 51.48,
+  "hellaswag_tr": 58.4,
+  "piqa_tr": 72.91,
+  "competitors": {
+   "gemma-2-9b": [
+    58.91,
+    57.0,
+    51.02,
+    58.04,
+    69.59
+   ],
+   "Qwen3-8B-Base": [
+    58.45,
+    52.9,
+    66.34,
+    50.51,
+    64.04
+   ],
+   "glm-4-9b-hf": [
+    56.63,
+    49.57,
+    56.56,
+    54.27,
+    66.1
+   ]
+  },
+  "_competitor_columns": [
+   "avg",
+   "arc",
+   "gsm8k",
+   "hellaswag",
+   "piqa"
+  ]
+ },
+ "pitfall_repetition_penalty": {
+  "generation_config_default": 1.1,
+  "tr_gsm8k_with_1.1": 0.0,
+  "tr_gsm8k_with_1.0": 0.5262
+ }
+}

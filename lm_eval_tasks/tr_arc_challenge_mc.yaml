@@ -1,0 +1,16 @@
+task: tr_arc_challenge_mc
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: hf://datasets/BILGEM-AI/ARC-Challenge-TR@c861177dbfa6cdd98a84e8d3c5d9a4c939e0ed33/ARC-Challenge-TR.json
+test_split: test
+output_type: multiple_choice
+process_docs: !function utils._arc_mc_docs
+doc_to_text: "{{q}}\nYanıt:"
+doc_to_choice: "{{labels}}"
+doc_to_target: gold
+num_fewshot: 0
+metric_list:
+  - metric: acc
+metadata:
+  version: 1.0
