@@ -4,3 +4,10 @@ __pycache__/
 .DS_Store
 evals/
 *.gguf
+results/mt_eval/bilge_27b_full.json
+results/mt_eval/deepl_full.json
+results/mt_eval/deepl_subset.json
+results/mt_eval/sources.json
+results/mt_eval/translate_27b.log
+results/independent_base_a100/*.log
+results/mt_eval/deepl_subset_scores.json

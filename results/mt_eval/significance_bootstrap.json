@@ -1,0 +1,83 @@
+{
+  "method": "sacrebleu 2.6.0 paired bootstrap resampling, 1000 samples, seed 12345; baseline=DeepL",
+  "splits": {
+    "flores_en-tr": {
+      "BLEU": {
+        "DeepL": {
+          "score": 24.49,
+          "ci95": 1.06,
+          "p_value": null
+        },
+        "Bilge-27B-8bit": {
+          "score": 27.24,
+          "ci95": 1.2,
+          "p_value": 0.001
+        }
+      },
+      "chrF2++": {
+        "DeepL": {
+          "score": 56.85,
+          "ci95": 0.76,
+          "p_value": null
+        },
+        "Bilge-27B-8bit": {
+          "score": 56.62,
+          "ci95": 0.78,
+          "p_value": 0.1668
+        }
+      }
+    },
+    "flores_tr-en": {
+      "BLEU": {
+        "DeepL": {
+          "score": 36.84,
+          "ci95": 1.16,
+          "p_value": null
+        },
+        "Bilge-27B-8bit": {
+          "score": 40.69,
+          "ci95": 1.14,
+          "p_value": 0.001
+        }
+      },
+      "chrF2++": {
+        "DeepL": {
+          "score": 62.84,
+          "ci95": 0.75,
+          "p_value": null
+        },
+        "Bilge-27B-8bit": {
+          "score": 64.02,
+          "ci95": 0.82,
+          "p_value": 0.001
+        }
+      }
+    },
+    "wmt24pp_en-tr": {
+      "BLEU": {
+        "DeepL": {
+          "score": 26.02,
+          "ci95": 1.0,
+          "p_value": null
+        },
+        "Bilge-27B-8bit": {
+          "score": 28.76,
+          "ci95": 1.06,
+          "p_value": 0.001
+        }
+      },
+      "chrF2++": {
+        "DeepL": {
+          "score": 56.67,
+          "ci95": 0.68,
+          "p_value": null
+        },
+        "Bilge-27B-8bit": {
+          "score": 55.89,
+          "ci95": 0.8,
+          "p_value": 0.007
+        }
+      }
+    }
+  }
+}

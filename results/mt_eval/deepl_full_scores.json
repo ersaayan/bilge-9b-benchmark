@@ -1,0 +1,30 @@
+{
+  "usage_before": {
+    "character_count": 0,
+    "character_limit": 1000000
+  },
+  "usage_after": {
+    "character_count": 452408,
+    "character_limit": 1000000
+  },
+  "splits": {
+    "flores_en-tr": {
+      "n_sentences": 1012,
+      "char_count": 131966,
+      "bleu": 24.49,
+      "chrfpp": 56.85
+    },
+    "flores_tr-en": {
+      "n_sentences": 1012,
+      "char_count": 135760,
+      "bleu": 36.84,
+      "chrfpp": 62.84
+    },
+    "wmt24pp_en-tr": {
+      "n_sentences": 998,
+      "char_count": 184681,
+      "bleu": 26.02,
+      "chrfpp": 56.67
+    }
+  }
+}

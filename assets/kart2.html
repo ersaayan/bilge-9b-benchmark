@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --surface: #191919; --panel: #222222; --line: #303030;
+    --text: #efefef; --muted: #9c9c9c;
+    --s1: #338ced; /* Bilge */
+    --s2: #e76624; /* DeepL */
+    --chance: #5a5a5a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 900px; background: var(--surface); color: var(--text);
+         font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; padding: 56px 72px; position: relative; }
+  .kicker { font-size: 20px; letter-spacing: .14em; color: var(--muted); font-weight: 600; }
+  h1 { font-size: 56px; font-weight: 800; letter-spacing: -.02em; margin-top: 10px; line-height: 1.05; }
+  .sub { font-size: 23px; color: var(--muted); margin-top: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 36px; }
+  .panel { background: var(--panel); border-radius: 18px; padding: 26px 30px; height: 560px; }
+  .ptitle { font-size: 24px; font-weight: 700; }
+  .pnote { font-size: 17px; color: var(--muted); margin-top: 4px; }
+  .legend { display: flex; gap: 22px; margin-top: 12px; font-size: 17px; color: var(--muted); }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+  .row { display: grid; grid-template-columns: 200px 1fr; align-items: center; margin-top: 15px; }
+  .lab { font-size: 18px; font-weight: 600; line-height: 1.15; }
+  .lab small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .track { position: relative; height: 22px; }
+  .bar { position: absolute; left: 0; top: 0; height: 22px; border-radius: 0 4px 4px 0; background: var(--s1); }
+  .bar span { position: absolute; left: calc(100% + 10px); top: 0; font-size: 19px; font-weight: 700; white-space: nowrap; }
+  .chance { position: absolute; top: -4px; height: 30px; border-left: 2px dashed #bdbdbd; opacity: .55; }
+  .mt { margin-top: 18px; }
+  .mt .head { display: grid; grid-template-columns: 170px 1fr 1fr; font-size: 15px; color: var(--muted); font-weight: 600; letter-spacing: .06em; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .mt .r { display: grid; grid-template-columns: 170px 1fr 1fr; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .mt .set { font-size: 19px; font-weight: 700; }
+  .mt .set small { display: block; font-size: 14px; color: var(--muted); font-weight: 500; }
+  .pair { display: flex; flex-direction: column; gap: 5px; padding-right: 18px; }
+  .pb { height: 18px; border-radius: 0 3px 3px 0; position: relative; }
+  .pb span { position: absolute; left: calc(100% + 8px); top: -3px; font-size: 18px; font-weight: 700; white-space: nowrap; }
+  .win { color: #7fd48a; }
+  .verdict { margin-top: 26px; font-size: 20px; line-height: 1.4; color: var(--text); }
+  .verdict b { color: #fff; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 30px; display: flex; justify-content: space-between; font-size: 19px; color: var(--muted); }
+  .foot b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="kicker">BAĞIMSIZ TEST · TÜBİTAK BİLGEM · BÖLÜM 2</div>
+  <h1>Kartta olmayan testler ve DeepL'e karşı Bilge</h1>
+  <div class="sub">NVIDIA A100 · lm-eval 0-shot · FLORES+ ve WMT24++ · 3.022 çeviri cümlesi</div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="ptitle">Bilge-9B-base: bağımsız Türkçe testler (%)</div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Skor</span><span><i style="background:none;border-left:2px dashed #bdbdbd;border-radius:0;width:2px"></i>Şans düzeyi</span></div>
+
+      <div class="row"><div class="lab">News Cat<small>haber sınıflandırma</small></div><div class="track"><div class="bar" style="width:calc(82.4% * .78)"><span>82,4</span></div></div></div>
+      <div class="row"><div class="lab">Global PIQA<small>gündelik sağduyu</small></div><div class="track"><div class="bar" style="width:calc(80.0% * .78)"><span>80,0</span></div><div class="chance" style="left:calc(50% * .78)"></div></div></div>
+      <div class="row"><div class="lab">Belebele<small>okuduğunu anlama</small></div><div class="track"><div class="bar" style="width:calc(70.7% * .78)"><span>70,7</span></div><div class="chance" style="left:calc(25% * .78)"></div></div></div>
+      <div class="row"><div class="lab">XCOPA<small>nedensellik</small></div><div class="track"><div class="bar" style="width:calc(70.0% * .78)"><span>70,0</span></div><div class="chance" style="left:calc(50% * .78)"></div></div></div>
+      <div class="row"><div class="lab">INCLUDE<small>yerel sınav soruları</small></div><div class="track"><div class="bar" style="width:calc(53.6% * .78)"><span>53,6</span></div><div class="chance" style="left:calc(25% * .78)"></div></div></div>
+      <div class="row"><div class="lab">Global-MMLU<small>14.042 soru</small></div><div class="track"><div class="bar" style="width:calc(50.7% * .78)"><span>50,7</span></div><div class="chance" style="left:calc(25% * .78)"></div></div></div>
+      <div class="row"><div class="lab">TurkishMMLU<small>okul dersleri</small></div><div class="track"><div class="bar" style="width:calc(35.4% * .78)"><span>35,4</span></div><div class="chance" style="left:calc(20% * .78)"></div></div></div>
+      <div class="row"><div class="lab">Atasözleri<small>üretim, tam eşleşme</small></div><div class="track"><div class="bar" style="width:calc(31.1% * .78)"><span>31,1</span></div></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle">Bilge-gemma3-27b-translate ve DeepL</div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Bilge (8 bit)</span><span><i style="background:var(--s2)"></i>DeepL</span></div>
+      <div class="mt">
+        <div class="head"><div>TEST SETİ</div><div>BLEU</div><div>COMET-22</div></div>
+        <div class="r"><div class="set">FLORES+<small>İngilizce → Türkçe</small></div>
+          <div class="pair"><div class="pb" style="width:calc(27.24/45*72%);background:var(--s1)"><span>27,2</span></div><div class="pb" style="width:calc(24.49/45*72%);background:var(--s2)"><span>24,5</span></div></div>
+          <div class="pair"><div class="pb" style="width:59.7%;background:var(--s1)"><span>0,908</span></div><div class="pb" style="width:64.5%;background:var(--s2)"><span>0,916</span></div></div></div>
+        <div class="r"><div class="set">FLORES+<small>Türkçe → İngilizce</small></div>
+          <div class="pair"><div class="pb" style="width:calc(40.69/45*72%);background:var(--s1)"><span>40,7</span></div><div class="pb" style="width:calc(36.84/45*72%);background:var(--s2)"><span>36,8</span></div></div>
+          <div class="pair"><div class="pb" style="width:56.6%;background:var(--s1)"><span>0,902</span></div><div class="pb" style="width:55.8%;background:var(--s2)"><span>0,901</span></div></div></div>
+        <div class="r"><div class="set">WMT24++<small>İngilizce → Türkçe</small></div>
+          <div class="pair"><div class="pb" style="width:calc(28.76/45*72%);background:var(--s1)"><span>28,8</span></div><div class="pb" style="width:calc(26.02/45*72%);background:var(--s2)"><span>26,0</span></div></div>
+          <div class="pair"><div class="pb" style="width:32.2%;background:var(--s1)"><span>0,858</span></div><div class="pb" style="width:42.2%;background:var(--s2)"><span>0,876</span></div></div></div>
+      </div>
+      <div class="verdict"><b>BLEU'da Bilge üç sette de önde</b> (p=0,001).<br><b>COMET-22'de</b> İngilizce→Türkçe DeepL önde,<br>Türkçe→İngilizce başa baş.</div>
+      <div class="pnote" style="margin-top:8px">COMET ekseni 0,80'den başlar.</div>
+    </div>
+  </div>
+
+  <div class="foot"><span><b>github.com/ersaayan/bilge-9b-benchmark</b> · ham sonuçlar, betikler, anlamlılık testi</span><span>@ersaayan</span></div>
+</body>
+</html>

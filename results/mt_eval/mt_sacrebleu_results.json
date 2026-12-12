@@ -1,0 +1,37 @@
+{
+  "splits": {
+    "flores_en-tr": {
+      "n_sentences": 1012,
+      "bilge_27b_8bit": {
+        "bleu": 27.24,
+        "chrfpp": 56.62
+      },
+      "deepl": {
+        "bleu": 24.49,
+        "chrfpp": 56.85
+      }
+    },
+    "flores_tr-en": {
+      "n_sentences": 1012,
+      "bilge_27b_8bit": {
+        "bleu": 40.69,
+        "chrfpp": 64.02
+      },
+      "deepl": {
+        "bleu": 36.84,
+        "chrfpp": 62.84
+      }
+    },
+    "wmt24pp_en-tr": {
+      "n_sentences": 998,
+      "bilge_27b_8bit": {
+        "bleu": 28.76,
+        "chrfpp": 55.89
+      },
+      "deepl": {
+        "bleu": 26.02,
+        "chrfpp": 56.67
+      }
+    }
+  }
+}

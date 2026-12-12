@@ -1,0 +1,58 @@
+{
+  "splits": {
+    "flores_en-tr": {
+      "n_sentences": 1012,
+      "bilge_27b_8bit": {
+        "bleu": 27.24,
+        "chrfpp": 56.62,
+        "comet22": 0.9078
+      },
+      "deepl": {
+        "bleu": 24.49,
+        "chrfpp": 56.85,
+        "comet22": 0.9164
+      },
+      "delta_bilge_minus_deepl": {
+        "bleu": 2.75,
+        "chrfpp": -0.23,
+        "comet22": -0.0086
+      }
+    },
+    "flores_tr-en": {
+      "n_sentences": 1012,
+      "bilge_27b_8bit": {
+        "bleu": 40.69,
+        "chrfpp": 64.02,
+        "comet22": 0.9022
+      },
+      "deepl": {
+        "bleu": 36.84,
+        "chrfpp": 62.84,
+        "comet22": 0.9007
+      },
+      "delta_bilge_minus_deepl": {
+        "bleu": 3.85,
+        "chrfpp": 1.18,
+        "comet22": 0.0015
+      }
+    },
+    "wmt24pp_en-tr": {
+      "n_sentences": 998,
+      "bilge_27b_8bit": {
+        "bleu": 28.76,
+        "chrfpp": 55.89,
+        "comet22": 0.8581
+      },
+      "deepl": {
+        "bleu": 26.02,
+        "chrfpp": 56.67,
+        "comet22": 0.8762
+      },
+      "delta_bilge_minus_deepl": {
+        "bleu": 2.74,
+        "chrfpp": -0.78,
+        "comet22": -0.0181
+      }
+    }
+  }
+}

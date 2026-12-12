@@ -23,6 +23,35 @@ Repoda her şey tekrarlanabilir hâlde: Colab notebook'ları, sürüme sabitlenm
 | **Kritik tuzak** | `generation_config` içindeki `repetition_penalty=1.1` GSM8K'yı **0'a** düşürüyor; 1.0 ile 52,6 |
 | **llama.cpp** | Kutudan çıktığı gibi desteklenmiyor; [yama](patches/) ile GGUF dönüşümü ve tokenizer birebir çalışıyor |
 
+## Yeni: bağımsız Türkçe benchmark'lar ve DeepL karşılaştırması
+
+![Bilge-9B-base bağımsız Türkçe testler ve Bilge-gemma3-27b-translate ile DeepL karşılaştırması](assets/bilge-bolum2-sonuclar.png)
+
+**Bilge-9B-base, model kartında olmayan benchmark'larda** (A100, BF16, 0-shot; ayrıntılar [docs/bagimsiz_benchmarklar.md](docs/bagimsiz_benchmarklar.md)):
+
+| Benchmark | Skor | Şans |
+|---|---:|---:|
+| Belebele TR (okuduğunu anlama) | **70,7** | 25 |
+| XCOPA TR (nedensellik) | **70,0** | 50 |
+| News Cat (haber sınıflandırma) | **82,4** | – |
+| Global PIQA TR | **80,0** | 50 |
+| Global-MMLU TR (14.042 soru) | 50,7 | 25 |
+| INCLUDE TR (yerel sınav soruları) | 53,6 | 25 |
+| TurkishMMLU (9 ders) | 35,4 | 20 |
+| Türkçe atasözleri / bilmeceler (üretim) | 31,1 / 29,6 | – |
+
+Okuduğunu anlama, sağduyu ve sınıflandırmada güçlü. Okul sınavı tarzı bilgi sorularında, özellikle matematik ve fende zayıf.
+
+**Bilge-gemma3-27b-translate ve DeepL** (3.022 cümle; ayrıntılar [docs/ceviri_deepl.md](docs/ceviri_deepl.md)):
+
+| Test seti | BLEU (Bilge / DeepL) | COMET-22 (Bilge / DeepL) |
+|---|---:|---:|
+| FLORES+ en→tr | **27,2** / 24,5 | 0,908 / **0,916** |
+| FLORES+ tr→en | **40,7** / 36,8 | **0,902** / 0,901 |
+| WMT24++ en→tr | **28,8** / 26,0 | 0,858 / **0,876** |
+
+BLEU'da Bilge üç sette de anlamlı biçimde önde (bootstrap p=0,001). İnsan yargısıyla daha iyi örtüşen COMET-22'de ise İngilizceden Türkçeye DeepL önde, Türkçeden İngilizceye başa baş. Bilge 8 bit nicemlemeyle çalıştırıldı.
+
 ## Doğruluk
 
 | Benchmark | Model kartı | Bu çalışma | Ayar |
@@ -117,9 +146,11 @@ Başkalarının da karşılaşacağı tuzaklar [docs/ogrenimler.md](docs/ogrenim
 ## Repo yapısı
 
 ```
-├── assets/                  # sonuç görseli (PNG) ve kaynağı (kart.html)
+├── assets/                  # sonuç görselleri (PNG) ve kaynakları (kart.html, kart2.html)
 ├── docs/
 │   ├── sonuclar.md          # bütün tablolar
+│   ├── bagimsiz_benchmarklar.md  # Cetvel, Global-MMLU, INCLUDE, TurkishMMLU, Belebele...
+│   ├── ceviri_deepl.md      # Bilge-gemma3-27b-translate ve DeepL
 │   ├── swot.md              # SWOT analizi
 │   ├── ogrenimler.md        # tuzaklar ve ipuçları
 │   └── yontem.md            # ortam, komutlar, tanımlar, sınırlar
@@ -128,7 +159,8 @@ Başkalarının da karşılaşacağı tuzaklar [docs/ogrenimler.md](docs/ogrenim
 │   └── 02_dogruluk_benchmark.ipynb
 ├── lm_eval_tasks/           # 5 görev (veri setleri revizyona sabitli) + utils.py
 ├── patches/                 # llama.cpp Bilge pre-tokenizer yaması (.patch + betik)
-└── results/                 # speed_l4.json, accuracy_l4.json
+├── scripts/                 # A100 değerlendirme, çeviri ve anlamlılık betikleri
+└── results/                 # L4 sonuçları, independent_base_a100/, mt_eval/
 ```
 
 ## English summary
@@ -140,6 +172,8 @@ An independent speed and accuracy evaluation of TÜBİTAK BİLGEM's Turkish-firs
 - **Speed on an L4:** single-stream generation is 15 tok/s in BF16, 27 in Q8_0 and 45 in Q4_K_M. With 32 concurrent streams, aggregate throughput reaches 607 tok/s (Q8_0) and 826 tok/s (Q4_K_M).
 - **Pitfall:** the shipped `generation_config.json` sets `repetition_penalty=1.1`, which also applies to greedy decoding and drops GSM8K to 0. Set it to 1.0.
 - **llama.cpp** does not recognise the model's pre-tokenizer. The patch in [`patches/`](patches/) adds it, and token ids then match the HF tokenizer exactly.
+- **Independent Turkish benchmarks (A100, 0-shot):** Belebele 70.7, XCOPA 70.0, Global PIQA 80.0, Global-MMLU 50.7, INCLUDE 53.6, TurkishMMLU 35.4. Strong at reading comprehension and commonsense, weak at school-exam knowledge.
+- **Bilge-gemma3-27b-translate vs DeepL (3,022 sentences):** Bilge leads on BLEU in all three sets (+2.7 to +3.9, p=0.001). On COMET-22, DeepL leads for English→Turkish; Turkish→English is a tie.
 
 ## Lisans
 

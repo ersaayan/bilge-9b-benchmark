@@ -1,0 +1,654 @@
+{
+  "results": {
+    "belebele_tr": {
+      "name": "belebele_tr",
+      "alias": "belebele_tr",
+      "sample_len": 900,
+      "acc,none": 0.7066666666666667,
+      "acc_stderr,none": 0.015184768174918461,
+      "acc_norm,none": 0.7066666666666667,
+      "acc_norm_stderr,none": 0.015184768174918461
+    },
+    "xcopa_tr": {
+      "name": "xcopa_tr",
+      "alias": "xcopa_tr",
+      "sample_len": 500,
+      "acc,none": 0.7,
+      "acc_stderr,none": 0.020514426225627987
+    },
+    "news_cat": {
+      "name": "news_cat",
+      "alias": "news_cat",
+      "sample_len": 250,
+      "acc,none": 0.824,
+      "acc_stderr,none": 0.024133497525457123,
+      "f1,none": 0.8140972195053854,
+      "f1_stderr,none": "N/A",
+      "acc_norm,none": 0.8,
+      "acc_norm_stderr,none": 0.02534897002097912
+    },
+    "ironytr": {
+      "name": "ironytr",
+      "alias": "ironytr",
+      "sample_len": 600,
+      "acc,none": 0.5,
+      "acc_stderr,none": 0.02042944616113592,
+      "f1,none": 0.6666666666666666,
+      "f1_stderr,none": 0.01818705571485678,
+      "acc_norm,none": 0.5,
+      "acc_norm_stderr,none": 0.02042944616113592
+    },
+    "sts_tr": {
+      "name": "sts_tr",
+      "alias": "sts_tr",
+      "sample_len": 1379,
+      "acc,none": 0.17041334300217548,
+      "acc_stderr,none": 0.010128801693738866,
+      "acc_norm,none": 0.2327773749093546,
+      "acc_norm_stderr,none": 0.011384303756364417
+    },
+    "xfact_tr": {
+      "name": "xfact_tr",
+      "alias": "xfact_tr",
+      "sample_len": 169,
+      "acc,none": 0.20118343195266272,
+      "acc_stderr,none": 0.030928937238335927,
+      "acc_norm,none": 0.24260355029585798,
+      "acc_norm_stderr,none": 0.0330716275032318
+    },
+    "circumflex_tr": {
+      "name": "circumflex_tr",
+      "alias": "circumflex_tr",
+      "sample_len": 70,
+      "acc,none": 0.6142857142857143,
+      "acc_stderr,none": 0.058599447926148025,
+      "acc_norm,none": 0.6142857142857143,
+      "acc_norm_stderr,none": 0.058599447926148025
+    },
+    "nli_tr": {
+      "alias": "nli_tr",
+      "name": "nli_tr"
+    },
+    "trclaim19": {
+      "alias": "trclaim19",
+      "name": "trclaim19"
+    },
+    "turkish_plu": {
+      "alias": "turkish_plu",
+      "name": "turkish_plu"
+    },
+    "turkishmmlu": {
+      "alias": "turkishmmlu",
+      "name": "turkishmmlu"
+    }
+  },
+  "group_subtasks": {
+    "nli_tr": [],
+    "trclaim19": [],
+    "turkish_plu": [],
+    "turkishmmlu": []
+  },
+  "configs": {
+    "belebele_tr": {
+      "task": "belebele_tr",
+      "dataset_path": "facebook/belebele",
+      "dataset_name": "tur_Latn",
+      "test_split": "test",
+      "fewshot_split": "test",
+      "doc_to_text": "P: {{flores_passage}}\nQ: {{question.strip()}}\nA: {{mc_answer1}}\nB: {{mc_answer2}}\nC: {{mc_answer3}}\nD: {{mc_answer4}}\nAnswer:",
+      "doc_to_target": "{{['1', '2', '3', '4'].index(correct_answer_num)}}",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n",
+        "split": "test",
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "P: {{flores_passage}}\nQ: {{question.strip()}}\nA: {{mc_answer1}}\nB: {{mc_answer2}}\nC: {{mc_answer3}}\nD: {{mc_answer4}}\nAnswer:",
+        "doc_to_choice": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "doc_to_target": "{{['1', '2', '3', '4'].index(correct_answer_num)}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "{{question}}",
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "BILGEM-AI/Bilge-9B-base",
+        "dtype": "bfloat16",
+        "add_bos_token": true,
+        "config_source": "/content/cetvel/tasks/belebele_tr/belebele_tr.yaml"
+      }
+    },
+    "circumflex_tr": {
+      "task": "circumflex_tr",
+      "dataset_path": "abrek/circumflex_tr",
+      "test_split": "train",
+      "fewshot_split": "train",
+      "doc_to_text": "Kelime: {{word}}\nKelimenin anlamı aşağıdakilerden hangisidir?\nA. {{definition1}}\nB. {{definition2}}\nCevabı sadece şıkların harfleri ile veriniz.\nCevap:\n",
+      "doc_to_target": "{{ answer }}",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B"
+      ],
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n",
+        "split": "train",
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "Kelime: {{word}}\nKelimenin anlamı aşağıdakilerden hangisidir?\nA. {{definition1}}\nB. {{definition2}}\nCevabı sadece şıkların harfleri ile veriniz.\nCevap:\n",
+        "doc_to_choice": [
+          "A",
+          "B"
+        ],
+        "doc_to_target": "{{ answer }}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "BILGEM-AI/Bilge-9B-base",
+        "dtype": "bfloat16",
+        "add_bos_token": true,
+        "config_source": "/content/cetvel/tasks/circumflex_tr/default.yaml"
+      }
+    },
+    "ironytr": {
+      "task": "ironytr",
+      "dataset_path": "mcemilg/IronyTR",
+      "validation_split": "validation",
+      "doc_to_text": "Cümle: {{text}}\nSoru: Bu cümlede ironi var mı?\n",
+      "doc_to_target": "{{label}}",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "Hayır",
+        "Evet"
+      ],
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "Cümle: {{text}}\nSoru: Bu cümlede ironi var mı?\n",
+        "doc_to_choice": [
+          "Hayır",
+          "Evet"
+        ],
+        "doc_to_target": "{{label}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "f1",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "BILGEM-AI/Bilge-9B-base",
+        "dtype": "bfloat16",
+        "add_bos_token": true,
+        "config_source": "/content/cetvel/tasks/ironytr/ironytr.yaml"
+      }
+    },
+    "news_cat": {
+      "task": "news_cat",
+      "dataset_path": "mcemilg/news-cat",
+      "training_split": "train",
+      "test_split": "test",
+      "doc_to_text": "Cümle: {{text}}\nSoru: Bu cümlenin konusu nedir?\n Cevap:",
+      "doc_to_target": "def doc_to_target(doc) -> int:\n    choices = {\n        \"sport\": 0,\n        \"magazine\": 1,\n        \"politics\": 2,\n        \"health\": 3,\n        \"economy\": 4\n    }\n    return choices[doc[\"label\"]]\n",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "spor",
+        "magazin",
+        "siyaset",
+        "sağlık",
+        "ekonomi"
+      ],
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "Cümle: {{text}}\nSoru: Bu cümlenin konusu nedir?\n Cevap:",
+        "doc_to_choice": [
+          "spor",
+          "magazin",
+          "siyaset",
+          "sağlık",
+          "ekonomi"
+        ],
+        "doc_to_target": "<function doc_to_target at 0x7c86a82da5c0>",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "f1",
+          "aggregation": "def macro_f1_score(items):\n    unzipped_list = list(zip(*items))\n    golds = unzipped_list[0]\n    preds = unzipped_list[1]\n    fscore = f1_score(golds, preds, average=\"macro\")\n    return fscore\n",
+          "average": "macro",
+          "hf_evaluate": true,
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "BILGEM-AI/Bilge-9B-base",
+        "dtype": "bfloat16",
+        "add_bos_token": true,
+        "config_source": "/content/cetvel/tasks/news_cat/news_cat.yaml"
+      }
+    },
+    "sts_tr": {
+      "task": "sts_tr",
+      "dataset_path": "emrecan/stsb-mt-turkish",
+      "training_split": "train",
+      "validation_split": "validation",
+      "test_split": "test",
+      "doc_to_text": "Aşağıda iki cümle verilmektedir:\n\nCümle 1: \"{{sentence1}}\"\nCümle 2: \"{{sentence2}}\"\n\nBu iki cümle arasında ne kadar benzerlik vardır:",
+      "doc_to_target": "def doc_to_target(doc) -> int:\n    if doc[\"score\"] < 0.5:\n        # no similarity\n        return 0\n    elif doc[\"score\"] >= 0.5 and doc[\"score\"] < 1.5:\n        # low similarity\n        return 1\n    elif doc[\"score\"] >= 1.5 and doc[\"score\"] < 2.5:\n        # medium similarity\n        return 2\n    elif doc[\"score\"] >= 2.5 and doc[\"score\"] < 3.5:\n        # high similarity\n        return 3\n    elif doc[\"score\"] >= 3.5 and doc[\"score\"] < 4.5:\n        # very high similarity\n        return 4\n    else: # doc[\"score\"] >= 4.5\n        # semantically same\n        return 5\n",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "Benzerlik Yok",
+        "Düşük Benzerlik",
+        "Orta Benzerlik",
+        "Yüksek Benzerlik",
+        "Çok Yüksek Benzerlik",
+        "Mantıksal Olarak Aynı"
+      ],
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "Aşağıda iki cümle verilmektedir:\n\nCümle 1: \"{{sentence1}}\"\nCümle 2: \"{{sentence2}}\"\n\nBu iki cümle arasında ne kadar benzerlik vardır:",
+        "doc_to_choice": [
+          "Benzerlik Yok",
+          "Düşük Benzerlik",
+          "Orta Benzerlik",
+          "Yüksek Benzerlik",
+          "Çok Yüksek Benzerlik",
+          "Mantıksal Olarak Aynı"
+        ],
+        "doc_to_target": "<function doc_to_target at 0x7c86471b4360>",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "BILGEM-AI/Bilge-9B-base",
+        "dtype": "bfloat16",
+        "add_bos_token": true,
+        "config_source": "/content/cetvel/tasks/sts_tr/sts_tr.yaml"
+      }
+    },
+    "xcopa_tr": {
+      "task": "xcopa_tr",
+      "dataset_path": "cambridgeltl/xcopa",
+      "dataset_name": "tr",
+      "validation_split": "validation",
+      "test_split": "test",
+      "doc_to_text": "functools.partial(<function doc_to_text at 0x7c86f56c18a0>, connector={'cause': 'çünkü', 'effect': 'bu yüzden'})",
+      "doc_to_target": "label",
+      "unsafe_code": false,
+      "doc_to_choice": "def doc_to_choice(doc):\n    return [convert_choice(doc[\"choice1\"]), convert_choice(doc[\"choice2\"])]\n",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "functools.partial(<function doc_to_text at 0x7c86f56c18a0>, connector={'cause': 'çünkü', 'effect': 'bu yüzden'})",
+        "doc_to_choice": "<function doc_to_choice at 0x7c86f56c1800>",
+        "doc_to_target": "label",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc"
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "BILGEM-AI/Bilge-9B-base",
+        "dtype": "bfloat16",
+        "add_bos_token": true,
+        "config_source": "/usr/local/lib/python3.13/dist-packages/lm_eval/tasks/xcopa/default_tr.yaml"
+      }
+    },
+    "xfact_tr": {
+      "task": "xfact_tr",
+      "dataset_path": "mcemilg/x-fact",
+      "dataset_name": "tr",
+      "training_split": "train",
+      "validation_split": "validation",
+      "test_split": "test",
+      "doc_to_text": "İddia: \"{{claim}}\"\n\nYukarıda verilen iddia doğru mu?",
+      "doc_to_target": "def doc_to_target(doc) -> int:\n    if doc[\"label\"] == \"true\":\n        return 0\n    elif doc[\"label\"] == \"false\":\n        return 1\n    elif doc[\"label\"] == \"complicated/hard to categorise\":\n        return 2\n    else: # \"partly true/misleading\"\n        return 3\n",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "Doğru",
+        "Yanlış",
+        "Karmaşık veya sınıflandırılması zor",
+        "Kısmen doğru veya yanıltıcı"
+      ],
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "İddia: \"{{claim}}\"\n\nYukarıda verilen iddia doğru mu?",
+        "doc_to_choice": [
+          "Doğru",
+          "Yanlış",
+          "Karmaşık veya sınıflandırılması zor",
+          "Kısmen doğru veya yanıltıcı"
+        ],
+        "doc_to_target": "<function doc_to_target at 0x7c8645a21ee0>",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "{{claim}}",
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "BILGEM-AI/Bilge-9B-base",
+        "dtype": "bfloat16",
+        "add_bos_token": true,
+        "config_source": "/content/cetvel/tasks/xfact/tr.yaml"
+      }
+    }
+  },
+  "versions": {
+    "belebele_tr": 0.0,
+    "circumflex_tr": 0.0,
+    "ironytr": 0.0,
+    "news_cat": 0.0,
+    "nli_tr": "0.0",
+    "sts_tr": 0.0,
+    "trclaim19": "0.0",
+    "turkish_plu": "0.0",
+    "turkishmmlu": "0.0",
+    "xcopa_tr": 1.0,
+    "xfact_tr": 0.0
+  },
+  "n-shot": {
+    "belebele_tr": 0,
+    "circumflex_tr": 0,
+    "ironytr": 0,
+    "news_cat": 0,
+    "sts_tr": 0,
+    "xcopa_tr": 0,
+    "xfact_tr": 0
+  },
+  "higher_is_better": {
+    "belebele_tr": {
+      "acc": true,
+      "acc_norm": true
+    },
+    "circumflex_tr": {
+      "acc": true,
+      "acc_norm": true
+    },
+    "ironytr": {
+      "acc": true,
+      "acc_norm": true,
+      "f1": true
+    },
+    "news_cat": {
+      "acc": true,
+      "acc_norm": true,
+      "f1": true
+    },
+    "sts_tr": {
+      "acc": true,
+      "acc_norm": true
+    },
+    "xcopa_tr": {
+      "acc": true
+    },
+    "xfact_tr": {
+      "acc": true,
+      "acc_norm": true
+    }
+  },
+  "n-samples": {
+    "belebele_tr": {
+      "original": 900,
+      "effective": 900
+    },
+    "xcopa_tr": {
+      "original": 500,
+      "effective": 500
+    },
+    "news_cat": {
+      "original": 250,
+      "effective": 250
+    },
+    "ironytr": {
+      "original": 600,
+      "effective": 600
+    },
+    "sts_tr": {
+      "original": 1379,
+      "effective": 1379
+    },
+    "xfact_tr": {
+      "original": 169,
+      "effective": 169
+    },
+    "circumflex_tr": {
+      "original": 70,
+      "effective": 70
+    }
+  },
+  "config": {
+    "model": "hf",
+    "model_args": {
+      "pretrained": "BILGEM-AI/Bilge-9B-base",
+      "dtype": "bfloat16",
+      "add_bos_token": true
+    },
+    "model_num_parameters": 9031693312,
+    "model_dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "model_sha": "80a1afcddd45b33cebad7924d3233316d33dde88",
+    "batch_size": "auto:4",
+    "batch_sizes": [
+      11,
+      32,
+      32,
+      32,
+      32
+    ],
+    "device": "cuda:0",
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": {},
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "6119c51",
+  "date": 1797101572.8861501,
+  "pretty_env_info": "PyTorch version: 2.14.1+cu130\nIs debug build: False\nCUDA used to build PyTorch: 13.0\nROCM used to build PyTorch: N/A\n\nOS: Ubuntu 24.04.5 LTS (x86_64)\nGCC version: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nClang version: Could not collect\nCMake version: version 3.31.10\nLibc version: glibc-2.39\n\nPython version: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0] (64-bit runtime)\nPython platform: Linux-6.6.159+-x86_64-with-glibc2.39\nIs CUDA available: True\nCUDA runtime version: 13.0.88\nCUDA_MODULE_LOADING set to: \nGPU models and configuration: GPU 0: NVIDIA A100-SXM4-40GB\nNvidia driver version: 580.82.07\ncuDNN version: Probably one of the following:\n/usr/lib/x86_64-linux-gnu/libcudnn.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_adv.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_cnn.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_engines_precompiled.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_engines_runtime_compiled.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_graph.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_heuristic.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_ops.so.9.14.0\nIs XPU available: False\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: False\nCaching allocator config: {'PYTORCH_CUDA_ALLOC_CONF': 'expandable_segments:True'}\n\nCPU:\nArchitecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\nCPU family:                              6\nModel:                                   85\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                7\nBogoMIPS:                                4400.36\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512_vnni md_clear arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                6 MiB (6 instances)\nL3 cache:                                38.5 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Vulnerable\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Vulnerable\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers\nVulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Vulnerable; BHI: Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Vulnerable\nVulnerability Vmscape:                   Not affected\n\nVersions of relevant libraries:\n[pip3] intel-cmplr-lib-ur==2025.3.3\n[pip3] intel-openmp==2025.3.3\n[pip3] mkl==2025.3.1\n[pip3] numpy==1.26.4\n[pip3] nvidia-cublas==13.1.1.3\n[pip3] nvidia-cublas-cu12==12.9.3.13\n[pip3] nvidia-cuda-cupti==13.0.85\n[pip3] nvidia-cuda-cupti-cu12==12.9.79\n[pip3] nvidia-cuda-nvrtc==13.0.88\n[pip3] nvidia-cuda-nvrtc-cu12==12.9.86\n[pip3] nvidia-cuda-runtime==13.0.96\n[pip3] nvidia-cuda-runtime-cu12==12.9.79\n[pip3] nvidia-cudnn-cu12==9.29.0.40\n[pip3] nvidia-cudnn-cu13==9.24.0.43\n[pip3] nvidia-cufft==12.0.0.61\n[pip3] nvidia-cufft-cu12==11.4.1.4\n[pip3] nvidia-curand==10.4.0.35\n[pip3] nvidia-curand-cu12==10.3.10.19\n[pip3] nvidia-cusolver==12.0.4.66\n[pip3] nvidia-cusolver-cu12==11.7.5.82\n[pip3] nvidia-cusparse==12.6.3.3\n[pip3] nvidia-cusparse-cu12==12.5.10.65\n[pip3] nvidia-cusparselt-cu13==0.8.1\n[pip3] nvidia-nccl-cu12==2.32.7\n[pip3] nvidia-nccl-cu13==2.30.7\n[pip3] nvidia-nvjitlink==13.5.37\n[pip3] nvidia-nvjitlink-cu12==12.9.86\n[pip3] nvidia-nvtx==13.0.85\n[pip3] nvtx==0.2.17\n[pip3] onemkl-license==2025.3.1\n[pip3] optree==0.20.0\n[pip3] pytorch-lightning==2.6.6\n[pip3] tbb==2022.3.1\n[pip3] tcmlib==1.6.0\n[pip3] torch==2.14.1+cu130\n[pip3] torchao==0.10.0\n[pip3] torchaudio==2.11.0+cu130\n[pip3] torchcodec==0.17.0+cu130\n[pip3] torchdata==0.11.0\n[pip3] torchmetrics==0.10.3\n[pip3] torchsummary==1.5.1\n[pip3] torchtune==0.6.1\n[pip3] torchvision==0.29.1+cu130\n[pip3] triton==3.8.0\n[pip3] umf==1.0.3\n[conda] Could not collect",
+  "transformers_version": "5.27.1",
+  "lm_eval_version": "0.4.13",
+  "upper_git_hash": null,
+  "tokenizer_pad_token": [
+    "<|pad|>",
+    "2"
+  ],
+  "tokenizer_eos_token": [
+    "<|im_end|>",
+    "1"
+  ],
+  "tokenizer_bos_token": [
+    "<|im_start|>",
+    "0"
+  ],
+  "eot_token_id": 1,
+  "max_length": 40960,
+  "task_hashes": {
+    "belebele_tr": "9b21d9cab6f06888988fa2229e7b2f2534f62102a11d49b9b08eb5f7d00d3bf1",
+    "xcopa_tr": "4d16764cfc82ca3d6b090074016d054200f91f8a450d5ce2d8c132cecde1df09",
+    "news_cat": "78c555757c652769fc2d8975ed5f6a59f6b030b01e3ae0306175ba6e90c414af",
+    "ironytr": "2be3e84afe6e108a3856fad6e27734f59c075efe1aea62082b17d35f45064325",
+    "sts_tr": "012be946315a486f7b587ca17e1ca1f4204b9768e7aa6e15386f0de998221569",
+    "xfact_tr": "1191fdeaf37d907692ad4eb8ea1a20b60ec5f2bcc7364e4c70da6997c616c1ec",
+    "circumflex_tr": "4f2e096349b8e740e7dcef737b2f6db59b50c39309b29c31c376185b37b37ef9"
+  },
+  "model_source": "hf",
+  "model_name": "BILGEM-AI/Bilge-9B-base",
+  "model_name_sanitized": "BILGEM-AI__Bilge-9B-base",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": null,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "total_evaluation_time_seconds": "244.92229196800008"
+}
