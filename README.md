@@ -6,7 +6,9 @@ TÜBİTAK BİLGEM'in Türkçe odaklı temel modeli [**Bilge-9B-base**](https://h
 
 Repoda her şey tekrarlanabilir hâlde: Colab notebook'ları, sürüme sabitlenmiş lm-eval görevleri, llama.cpp yaması, ham sonuçlar ve bir [SWOT analizi](docs/swot.md).
 
-> Bu çalışma bağımsızdır; TÜBİTAK BİLGEM ile bir bağı yoktur. Model ve veri setleri kendi lisanslarına tabidir.
+> Bu çalışma bağımsızdır; TÜBİTAK BİLGEM ile bir bağı yoktur ve TÜBİTAK BİLGEM tarafından onaylanmış ya da doğrulanmış değildir. Model ve veri setleri kendi lisanslarına tabidir.
+>
+> **Built with Bilge — https://bilge.gov.tr/license** · Bu çalışmadaki ölçümler, TÜBİTAK BİLGEM'in geliştirdiği Bilge-9B-base modeli üzerinde yapılmıştır.
 
 ## Kısaca
 
@@ -141,4 +143,4 @@ An independent speed and accuracy evaluation of TÜBİTAK BİLGEM's Turkish-firs
 
 ## Lisans
 
-Bu repodaki kod ve belgeler [MIT](LICENSE) lisanslıdır. Bilge-9B-base modeli "TÜBİTAK Bilge Community License" altındadır. Veri setleri kendi lisanslarına tabidir: ARC-Challenge-TR CC BY-SA 4.0, GSM8K-TR MIT; diğerleri için Hugging Face sayfalarına bakın.
+Bu repodaki kod ve belgeler [MIT](LICENSE) lisanslıdır. Bilge-9B-base modeli [Bilge Community License 1.0](https://bilge.gov.tr/license) (Apache 2.0 + BİLGEM ek şartları) altındadır. Veri setleri kendi lisanslarına tabidir: ARC-Challenge-TR CC BY-SA 4.0, GSM8K-TR MIT; diğerleri için Hugging Face sayfalarına bakın.
