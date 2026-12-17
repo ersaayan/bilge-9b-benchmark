@@ -38,6 +38,8 @@ Bu sayede "Ankara'dır" kelimesi `Ankara` + `'dır` olarak bölünüyor. [`patch
 
 Yamayla HF ve llama.cpp, 5 Türkçe test cümlesinin 5'inde de aynı token id'lerini üretti. Cümleler arasında "Çekoslovakyalılaştıramadıklarımızdan mısınız?" ve kod da vardı.
 
+> **Güncelleme (17 Aralık 2026):** Bilge pre-tokenizer desteği 11 Aralık 2026'da [#34408](https://github.com/ggml-org/llama.cpp/pull/34408) ile upstream llama.cpp'ye girdi; [bölüm 3](ersa_bilge_v02.md)'ün GGUF'ları b13394 ile üretildi ve test edildi (ince ayarlı modelin tokenizer hash'i farklı olduğu için dönüştürücüye alias eklendi). Bilge-9B-base'i bu sürümlerde yamasız dönüştürmeyi ayrıca test etmedik; yama eski sürümler için hâlâ geçerli.
+
 ## 4. ARC skoru formata çok bağlı
 
 | Format | ARC Challenge TR |

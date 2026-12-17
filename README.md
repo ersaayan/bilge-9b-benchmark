@@ -9,6 +9,8 @@ Repoda her şey tekrarlanabilir hâlde: Colab notebook'ları, sürüme sabitlenm
 > Bu çalışma bağımsızdır; TÜBİTAK BİLGEM ile bir bağı yoktur ve TÜBİTAK BİLGEM tarafından onaylanmış ya da doğrulanmış değildir. Model ve veri setleri kendi lisanslarına tabidir.
 >
 > **Built with Bilge — https://bilge.gov.tr/license** · Bu çalışmadaki ölçümler, TÜBİTAK BİLGEM'in geliştirdiği Bilge-9B-base modeli üzerinde yapılmıştır.
+>
+> Bu bağımsızlık notu bölüm 3'teki Ersa-Bilge-9B-Chat-TR için de geçerlidir: Bilge-9B-base üzerine bağımsız bir ince ayardır; resmî bir TÜBİTAK BİLGEM ürünü değildir ve BİLGEM tarafından onaylanmamıştır.
 
 ## Kısaca
 
@@ -22,8 +24,32 @@ Repoda her şey tekrarlanabilir hâlde: Colab notebook'ları, sürüme sabitlenm
 | **Hız (L4, 32 eşzamanlı)** | BF16 371 · **Q8_0 607** · Q4_K_M 826 tok/sn toplam |
 | **Kritik tuzak** | `generation_config` içindeki `repetition_penalty=1.1` GSM8K'yı **0'a** düşürüyor; 1.0 ile 52,6 |
 | **llama.cpp** | Kutudan çıktığı gibi desteklenmiyor; [yama](patches/) ile GGUF dönüşümü ve tokenizer birebir çalışıyor |
+| **llama.cpp (güncelleme, 17 Aralık 2026)** | Bilge pre-tokenizer desteği [#34408](https://github.com/ggml-org/llama.cpp/pull/34408) ile 11 Aralık 2026'da upstream llama.cpp'ye girdi; bölüm 3'ün GGUF'ları b13394 ile test edildi. Yama, bu desteği içermeyen eski sürümler için hâlâ geçerli |
 
-## Yeni: bağımsız Türkçe benchmark'lar ve DeepL karşılaştırması
+## Yeni (bölüm 3): Bilge-9B-base üzerine Türkçe sohbet modeli, Ersa-Bilge-9B-Chat-TR
+
+![Ersa-Bilge-9B-Chat-TR v0.2: GSM8K-TR ve IFEval-TR'de diğer 9B modellerle karşılaştırma](assets/bilge-bolum3-sonuclar.png)
+
+![Düşünme döngüsünün presence_penalty 0,5 ile azalması ve önerilen ayarın GSM8K-TR'ye etkisi](assets/bilge-bolum3-dongu.png)
+
+Bölüm 1'deki "hazır sohbet asistanı değil, önce SFT gerekir" sonucunun devamı: Bilge-9B-base üzerine LoRA (r 64, 2 epoch, 83.714 satır) ile ince ayar yapılmış, hibrit düşünmeli (düşünme açık / kapalı) bir Türkçe sohbet modeli. v0.2, 17 Aralık 2026'da yayınlandı. Bütün modeller aynı betiklerle ölçüldü (vLLM; aksi belirtilmedikçe greedy):
+
+- **Ölçtüğümüz Bilge tabanlı modeller (SBC, Kıvılcım, KTS) arasında en yüksek ya da başa baş, Qwen3.5-9B'nin açık ara gerisinde.** GSM8K-TR (düşünme kapalı) 73,2: SBC 72,1, Kıvılcım 70,0, KTS 66,6; SBC ile fark güven aralığı içinde. IFEval-TR prompt strict 40,9: SBC 38,6, Kıvılcım ve KTS 34,0, Turkish-Gemma-9b-T1 41,1 ile biraz önde. Qwen3.5-9B: 88,1 ve 70,9.
+- **Sağlamlık kontrolünde diğer Bilge tabanlı modeller biraz önde:** sağlık geçişi 91,1; SBC 93,3, Kıvılcım ve KTS 95,6.
+- **Düşünme döngüsünü veri filtresi az düzeltti, örnekleme ayarı çözdü:** düşünme açık örneklemeli döngü v0.1'de %6,0, v0.2'de %5,7, presence_penalty 0,5 ile %1,1. Ek eğitim gerekmedi.
+- **Önerilen ayar doğruluğu da artırdı:** düşünme açık GSM8K-TR tam sette 81,0 (greedy 77,1; McNemar p≈0,0005, tek tohum). IFEval-TR değişmedi (40,6; greedy 40,9).
+- **repetition_penalty'yi 1,0'dan büyük yapmayın:** 1,05 bile vLLM'de durma token'ını bastırıp çıktıların ~%80'ini kesiyor.
+- **Önerilen ayar:** temperature 0,6 · top_p 0,95 · top_k 20 · presence_penalty 0,5 · repetition_penalty 1,0.
+
+Model: [ersaayan/Ersa-Bilge-9B-Chat-TR](https://huggingface.co/ersaayan/Ersa-Bilge-9B-Chat-TR) (BF16; değerlendirme betikleri ve ham sonuçlar `eval/` klasöründe) · GGUF: [ersaayan/Ersa-Bilge-9B-Chat-TR-GGUF](https://huggingface.co/ersaayan/Ersa-Bilge-9B-Chat-TR-GGUF) (llama.cpp b13394 ile test edildi; Ollama test edilmedi). Eğitim, veri filtreleri, bütün tablolar (v0.1 → v0.2, rakipler, döngü taraması, GGUF quant'ları), öğrenimler ve sınırlar: **[docs/ersa_bilge_v02.md](docs/ersa_bilge_v02.md)**.
+
+Karşılaştırma yalnız ölçtüğümüz Bilge tabanlı modelleri (SBC, Kıvılcım, KTS) ve iki referansı (Turkish-Gemma-9b-T1, Qwen3.5-9B) kapsıyor; rakipler yalnız düşünme kapalı ölçüldü.
+
+> **Built with Bilge — https://bilge.gov.tr/license** · Resmî bir TÜBİTAK BİLGEM ürünü değildir ve BİLGEM tarafından onaylanmamıştır.
+>
+> Eğitim verisi Ahmet Karakuş'un (Marul AI) **Marul-SFT-TR** veri setini içerir (Apache-2.0); bu veri setini üreten model kaynakta açıklanmamıştır. Claude, GPT ya da Gemini gibi kapalı API'lerin çıktılarıyla bilerek distilasyon yapılmadı; Marul-SFT-TR'nin üreticisi açıklanmadığı için o kaynak adına bu kesin olarak garanti edilemez.
+
+## Bölüm 2: bağımsız Türkçe benchmark'lar ve DeepL karşılaştırması
 
 ![Bilge-9B-base bağımsız Türkçe testler ve Bilge-gemma3-27b-translate ile DeepL karşılaştırması](assets/bilge-bolum2-sonuclar.png)
 
@@ -134,21 +160,26 @@ git clone https://github.com/ggml-org/llama.cpp && python patches/patch_bilge.py
 cd llama.cpp && python convert_hf_to_gguf.py /yol/Bilge-9B-base --outtype bf16 --outfile bilge-9b-bf16.gguf
 ```
 
+> **Güncelleme (17 Aralık 2026):** Bilge pre-tokenizer desteği 11 Aralık 2026'da [#34408](https://github.com/ggml-org/llama.cpp/pull/34408) ile upstream llama.cpp'ye girdi. Bölüm 3'ün GGUF'ları b13394 ile üretildi ve test edildi (ince ayarlı modelin tokenizer hash'i farklı olduğu için dönüştürücüye alias eklendi). Bilge-9B-base'i bu sürümlerde yamasız dönüştürmeyi ayrıca test etmedik; yama eski sürümler için hâlâ geçerli.
+
 ## Öğrenimler
 
 Başkalarının da karşılaşacağı tuzaklar [docs/ogrenimler.md](docs/ogrenimler.md) dosyasında:
 1. `repetition_penalty=1.1` greedy üretimde de uygulanıyor; matematik ve few-shot'ı bozuyor.
 2. lm-eval varsayılan olarak BOS eklemiyor; `add_bos_token=True` verilmeli.
-3. llama.cpp pre-tokenizer'ı tanımıyor; regex, llama3'ünkünün İngilizce kısaltmaları çıkarılmış hâli.
+3. llama.cpp pre-tokenizer'ı tanımıyor; regex, llama3'ünkünün İngilizce kısaltmaları çıkarılmış hâli. **Güncelleme (17 Aralık 2026):** destek 11 Aralık 2026'da [#34408](https://github.com/ggml-org/llama.cpp/pull/34408) ile upstream'e girdi; GGUF'lar b13394 ile test edildi. Yama eski sürümler için hâlâ geçerli.
 4. ARC skoru formata göre yaklaşık 30 puan oynuyor; yöntem yazılmadan verilen skorlar kıyaslanamaz.
 5. lm-eval'de `--batch_size auto` üretimde çok yavaş; GSM8K için sabit batch kullanın.
+
+Bölüm 3'ün (Ersa-Bilge-9B-Chat-TR) öğrenimleri [docs/ersa_bilge_v02.md](docs/ersa_bilge_v02.md#5-öğrenimler) dosyasında: düşünme döngüsünü veri filtresi az düzeltti, presence_penalty 0,5 çözdü; vLLM'de repetition_penalty > 1 istem token'larını da cezalandırıp durma token'ını bastırıyor; Hugging Face'te gizli depolama kotası dolunca yayın sunucu tarafı kopyayla yapıldı; Colab hareketsizlik ve uykuyla düşen runtime'lar checkpoint'ten sürdürüldü.
 
 ## Repo yapısı
 
 ```
-├── assets/                  # sonuç görselleri (PNG) ve kaynakları (kart.html, kart2.html)
+├── assets/                  # sonuç görselleri (PNG) ve kaynakları (kart.html, kart2.html, kart3a.html, kart3b.html)
 ├── docs/
 │   ├── sonuclar.md          # bütün tablolar
+│   ├── ersa_bilge_v02.md    # bölüm 3: Ersa-Bilge-9B-Chat-TR v0.2 (ince ayar, ölçümler, öğrenimler)
 │   ├── bagimsiz_benchmarklar.md  # Cetvel, Global-MMLU, INCLUDE, TurkishMMLU, Belebele...
 │   ├── ceviri_deepl.md      # Bilge-gemma3-27b-translate ve DeepL
 │   ├── swot.md              # SWOT analizi
@@ -171,10 +202,16 @@ An independent speed and accuracy evaluation of TÜBİTAK BİLGEM's Turkish-firs
 - **ARC Challenge TR depends on the format:** 44.6 with option-text likelihood, 73.7 with lettered options; the card reports 54.35 without stating a method.
 - **Speed on an L4:** single-stream generation is 15 tok/s in BF16, 27 in Q8_0 and 45 in Q4_K_M. With 32 concurrent streams, aggregate throughput reaches 607 tok/s (Q8_0) and 826 tok/s (Q4_K_M).
 - **Pitfall:** the shipped `generation_config.json` sets `repetition_penalty=1.1`, which also applies to greedy decoding and drops GSM8K to 0. Set it to 1.0.
-- **llama.cpp** does not recognise the model's pre-tokenizer. The patch in [`patches/`](patches/) adds it, and token ids then match the HF tokenizer exactly.
+- **llama.cpp** does not recognise the model's pre-tokenizer. The patch in [`patches/`](patches/) adds it, and token ids then match the HF tokenizer exactly. *Update (17 December 2026):* Bilge pre-tokenizer support was merged upstream in [#34408](https://github.com/ggml-org/llama.cpp/pull/34408) on 11 December 2026, and the part 3 GGUFs were tested with b13394. The patch is still useful for older llama.cpp builds.
 - **Independent Turkish benchmarks (A100, 0-shot):** Belebele 70.7, XCOPA 70.0, Global PIQA 80.0, Global-MMLU 50.7, INCLUDE 53.6, TurkishMMLU 35.4. Strong at reading comprehension and commonsense, weak at school-exam knowledge.
 - **Bilge-gemma3-27b-translate vs DeepL (3,022 sentences):** Bilge leads on BLEU in all three sets (+2.7 to +3.9, p=0.001). On COMET-22, DeepL leads for English→Turkish; Turkish→English is a tie.
 
+**Part 3: Ersa-Bilge-9B-Chat-TR v0.2** ([model](https://huggingface.co/ersaayan/Ersa-Bilge-9B-Chat-TR), [GGUF](https://huggingface.co/ersaayan/Ersa-Bilge-9B-Chat-TR-GGUF), [details](docs/ersa_bilge_v02.md)), a hybrid-thinking Turkish chat model fine-tuned with LoRA SFT on Bilge-9B-base. Built with Bilge (https://bilge.gov.tr/license); not an official TÜBİTAK BİLGEM product and not endorsed by BİLGEM.
+
+- **Results (same scripts, greedy, thinking off):** GSM8K-TR 73.2 and IFEval-TR prompt strict 40.9, the highest among the Bilge-based models we measured (SBC 72.1 / 38.6, Kıvılcım 70.0 / 34.0, KTS 66.6 / 34.0; the gap to SBC on GSM8K-TR is within noise). Qwen3.5-9B is clearly ahead (88.1 / 70.9), and the other Bilge fine-tunes score slightly higher on our health (robustness) check.
+- **Thinking loops:** data filtering barely helped (sampled thinking-on loop rate 6.0% → 5.7%), but presence_penalty 0.5 brought it down to 1.1% and raised GSM8K-TR (thinking on, full set) from 77.1 (greedy) to 81.0. Keep repetition_penalty at 1.0: in vLLM it also penalises prompt tokens, including the stop token, and 1.05 truncates about 80% of answers.
+- **Data:** includes Marul-SFT-TR by Ahmet Karakuş (Marul AI, Apache-2.0), whose generator model is not disclosed. We did not knowingly distill from closed Claude, GPT or Gemini APIs (this cannot be fully guaranteed for Marul-SFT-TR). GGUFs were tested with llama.cpp b13394 only; Ollama was not tested.
+
 ## Lisans
 
-Bu repodaki kod ve belgeler [MIT](LICENSE) lisanslıdır. Bilge-9B-base modeli [Bilge Community License 1.0](https://bilge.gov.tr/license) (Apache 2.0 + BİLGEM ek şartları) altındadır. Veri setleri kendi lisanslarına tabidir: ARC-Challenge-TR CC BY-SA 4.0, GSM8K-TR MIT; diğerleri için Hugging Face sayfalarına bakın.
+Bu repodaki kod ve belgeler [MIT](LICENSE) lisanslıdır. Bilge-9B-base modeli ve onun üzerine yapılan Ersa-Bilge-9B-Chat-TR [Bilge Community License 1.0](https://bilge.gov.tr/license) (Apache 2.0 + BİLGEM ek şartları) altındadır. Veri setleri kendi lisanslarına tabidir: ARC-Challenge-TR CC BY-SA 4.0, GSM8K-TR MIT; diğerleri için Hugging Face sayfalarına bakın.

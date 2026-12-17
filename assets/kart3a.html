@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --surface: #191919; --panel: #222222; --line: #303030;
+    --text: #efefef; --muted: #9c9c9c;
+    --s1: #338ced; /* Ersa-Bilge */
+    --rival: #5f5f5f; /* Bilge tabanlı ve diğer rakipler */
+    --ref: #d39a45; /* Qwen3.5-9B referans */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 900px; background: var(--surface); color: var(--text);
+         font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; padding: 40px 72px; position: relative; overflow: hidden; }
+  .kicker { font-size: 20px; letter-spacing: .14em; color: var(--muted); font-weight: 600; }
+  h1 { font-size: 52px; font-weight: 800; letter-spacing: -.02em; margin-top: 10px; line-height: 1.05; }
+  .sub { font-size: 23px; color: var(--muted); margin-top: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 22px; }
+  .panel { background: var(--panel); border-radius: 18px; padding: 22px 30px; height: 470px; position: relative; }
+  .ptitle { font-size: 24px; font-weight: 700; }
+  .pnote { font-size: 17px; color: var(--muted); margin-top: 4px; }
+  .legend { display: flex; gap: 22px; margin-top: 10px; font-size: 17px; color: var(--muted); }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+  .row { display: grid; grid-template-columns: 236px 1fr; align-items: center; margin-top: 11px; }
+  .lab { font-size: 18px; font-weight: 600; line-height: 1.15; }
+  .lab small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .lab.hi { color: #fff; font-weight: 800; }
+  .track { position: relative; height: 24px; }
+  .bar { position: absolute; left: 0; top: 0; height: 24px; border-radius: 0 4px 4px 0; background: var(--rival); }
+  .bar span { position: absolute; left: calc(100% + 10px); top: 0; font-size: 19px; font-weight: 700; white-space: nowrap; line-height: 24px; }
+  .bar.hi { background: var(--s1); }
+  .bar.ref { background: var(--ref); }
+  .sep { border-top: 1px dashed var(--line); margin-top: 11px; }
+  .verdict { position: absolute; left: 30px; right: 30px; bottom: 22px; font-size: 17px; line-height: 1.35; color: var(--muted); }
+  .verdict b { color: var(--text); }
+  .bottom { margin-top: 12px; font-size: 21px; color: var(--text); }
+  .bottom b { color: #fff; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 20px; font-size: 19px; color: var(--muted); }
+  .foot .r1 { display: flex; justify-content: space-between; }
+  .foot b { color: var(--text); font-weight: 600; }
+  .foot .r2 { font-size: 20px; margin-top: 8px; line-height: 1.35; color: #b5b5b5; }
+  .foot .r2 .disc { display: block; font-size: 22px; color: #cfcfcf; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="kicker">AÇIK AĞIRLIKLI · BİLGE-9B-BASE ÜZERİNE İNCE AYAR · V0.2</div>
+  <h1>Ersa-Bilge-9B-Chat-TR: Bilge üzerine Türkçe sohbet modeli</h1>
+  <div class="sub">Tüm modeller aynı betiklerle ölçüldü · vLLM, greedy, düşünme kapalı · GSM8K-TR 1.319 soru · IFEval-TR 350 istem</div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="ptitle">GSM8K-TR: matematik doğruluğu (%)</div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Ersa-Bilge v0.2</span><span><i style="background:var(--rival)"></i>Diğer Türkçe modeller</span><span><i style="background:var(--ref)"></i>Referans</span></div>
+
+      <div class="row"><div class="lab hi">Ersa-Bilge v0.2<small>Bilge-9B-base tabanlı</small></div><div class="track"><div class="bar hi" style="width:calc(73.2% * .74)"><span>73,2</span></div></div></div>
+      <div class="row"><div class="lab">SBC<small>SBC-Bilge-9B-Instruct</small></div><div class="track"><div class="bar" style="width:calc(72.1% * .74)"><span>72,1</span></div></div></div>
+      <div class="row"><div class="lab">Kıvılcım<small>Kivilcim-Bilge-9B-Instruct-TR</small></div><div class="track"><div class="bar" style="width:calc(70.0% * .74)"><span>70,0</span></div></div></div>
+      <div class="row"><div class="lab">KTS<small>KTS-Bilge-9B-Sohbet</small></div><div class="track"><div class="bar" style="width:calc(66.6% * .74)"><span>66,6</span></div></div></div>
+      <div class="row"><div class="lab">Turkish-Gemma-9b-T1*<small>Gemma tabanlı</small></div><div class="track"><div class="bar" style="width:calc(52.4% * .74)"><span>52,4</span></div></div></div>
+      <div class="sep"></div>
+      <div class="row"><div class="lab">Qwen3.5-9B<small>referans</small></div><div class="track"><div class="bar ref" style="width:calc(88.1% * .74)"><span>88,1</span></div></div></div>
+
+      <div class="verdict">* Hep düşünen bir model; düşünme kapalı protokolde yanıtlarının çoğu 1.024 token sınırında kesiliyor, bu skor gerçek gücünü yansıtmıyor.</div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle">IFEval-TR: talimat takibi (prompt strict, %)</div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Ersa-Bilge v0.2</span><span><i style="background:var(--rival)"></i>Diğer Türkçe modeller</span><span><i style="background:var(--ref)"></i>Referans</span></div>
+
+      <div class="row"><div class="lab hi">Ersa-Bilge v0.2<small>Bilge-9B-base tabanlı</small></div><div class="track"><div class="bar hi" style="width:calc(40.9% * .74)"><span>40,9</span></div></div></div>
+      <div class="row"><div class="lab">SBC<small>SBC-Bilge-9B-Instruct</small></div><div class="track"><div class="bar" style="width:calc(38.6% * .74)"><span>38,6</span></div></div></div>
+      <div class="row"><div class="lab">Kıvılcım<small>Kivilcim-Bilge-9B-Instruct-TR</small></div><div class="track"><div class="bar" style="width:calc(34.0% * .74)"><span>34,0</span></div></div></div>
+      <div class="row"><div class="lab">KTS<small>KTS-Bilge-9B-Sohbet</small></div><div class="track"><div class="bar" style="width:calc(34.0% * .74)"><span>34,0</span></div></div></div>
+      <div class="row"><div class="lab">Turkish-Gemma-9b-T1<small>Gemma tabanlı</small></div><div class="track"><div class="bar" style="width:calc(41.1% * .74)"><span>41,1</span></div></div></div>
+      <div class="sep"></div>
+      <div class="row"><div class="lab">Qwen3.5-9B<small>referans</small></div><div class="track"><div class="bar ref" style="width:calc(70.9% * .74)"><span>70,9</span></div></div></div>
+
+      <div class="verdict">Turkish-Gemma-9b-T1 burada <b>biraz önde</b> (41,1 / 40,9).<br>Önerilen örnekleme ayarı talimat takibini değiştirmiyor (40,6).</div>
+    </div>
+  </div>
+
+  <div class="bottom"><b>SBC ile GSM8K-TR farkı istatistiksel olarak anlamlı değil, başa baş.</b> Qwen3.5-9B iki testte de açık ara önde.</div>
+
+  <div class="foot">
+    <div class="r1"><span><b>huggingface.co/ersaayan/Ersa-Bilge-9B-Chat-TR</b> · Built with Bilge — https://bilge.gov.tr/license</span><span>@ersaayan</span></div>
+    <div class="r2"><span class="disc">Resmî bir TÜBİTAK BİLGEM ürünü değildir ve BİLGEM tarafından onaylanmamıştır.</span>Kapalı Claude/GPT/Gemini API çıktısıyla bilerek distilasyon yapılmadı (Marul-SFT-TR için garanti edilemez).<br>Veri: Marul-SFT-TR (Ahmet Karakuş, Marul AI, Apache-2.0; üretici modeli açıklanmamış) ve diğer açık lisanslı Türkçe setler.</div>
+  </div>
+</body>
+</html>
